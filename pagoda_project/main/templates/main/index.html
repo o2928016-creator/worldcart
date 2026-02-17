@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Pagoda World</title>
+<link rel="stylesheet" href="{% static 'main/style.css' %}">
+</head>
+<body>
+
+<h1>🌏 Pagodas of the World</h1>
+
+<div class="container">
+    {% for pagoda in pagodas %}
+    <div class="card">
+        <img src="{{ pagoda.image.url }}" alt="{{ pagoda.name }}">
+        <h2>{{ pagoda.name }}</h2>
+        <p class="country">{{ pagoda.country }}</p>
+        <p>{{ pagoda.description }}</p>
+    </div>
+    {% empty %}
+    <p>No pagodas yet. Add from admin panel.</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>
